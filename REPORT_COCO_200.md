@@ -25,10 +25,24 @@ Các dòng xác minh: `evidence/selected.csv`; hàng đợi kiểm: `evidence/re
 
 ## Phân tích lỗi và bước tiếp theo
 
-Ví dụ sai đã kiểm: coco-000000109992 ở baseline hạng 9 (COCO val2017/000000109992.jpg) không thỏa quy tắc xác minh.
+Các ví dụ sai đã kiểm trong top-10 (`evidence/selected.csv`):
 
-Bước tiếp theo: xác minh quyền từng ảnh, kiểm tra nhãn hai người nếu có thời gian, và lặp lại với nhiều seed hoặc pool lớn hơn. Precision@K không cho biết recall trên toàn bộ COCO; kết quả trên 200 ảnh không chứng minh khả năng tổng quát.
+- **Baseline TF-IDF hạng 9** — `coco-000000109992` (`COCO val2017/000000109992.jpg`): không thỏa quy tắc xác minh vì nội dung là người trượt tuyết/snowboard; baseline xếp hạng cao do caption chứa nhiều từ trùng khớp một phần với câu truy vấn (*person*, *riding*, *board*).
+- **CLIP hạng 9** — `coco-000000402096` (`COCO val2017/000000402096.jpg`): không thỏa quy tắc xác minh vì ảnh là biển báo giao thông bên vỉa hè, không có người trượt ván; cho thấy khi số lượng ảnh thực sự chứa tình huống trong mẫu 200 ảnh có hạn, điểm tương đồng ngữ nghĩa vẫn có thể kéo theo các bối cảnh đường phố gây nhiễu.
+
+Bước tiếp theo: xác minh quyền từng ảnh, kiểm tra nhãn độc lập bởi hai người (inter-annotator review) để rà soát lại các ảnh dễ nhầm lẫn giữa ván trượt đường phố (*skateboard*) với các môn tương tự (như *surfboard*, *snowboard*), và lặp lại với nhiều seed hoặc pool lớn hơn. Precision@K không cho biết recall trên toàn bộ COCO; kết quả trên 200 ảnh không chứng minh khả năng tổng quát.
 
 ## Demo và đóng góp
 
-Demo: chạy tải dữ liệu → xếp hạng → xem contact sheet → xác minh thủ công → chạy ô xuất báo cáo. Điền đóng góp thành viên và mã nhóm trước khi nộp: `2A202603293`.
+**Kịch bản demo:** chạy tải dữ liệu (200 ảnh COCO val2017, `seed=16`) → xếp hạng bằng baseline TF-IDF và CLIP ViT-B/32 → xem contact sheet → xác minh thủ công trên `evidence/review_queue.csv` → chạy ô xuất báo cáo và tệp nộp.
+
+**Mã nhóm:** `2A202603293` (Nhóm Gà Chiên)
+
+**Đóng góp thành viên (chia đều 25% mỗi thành viên):**
+
+| Thành viên | Mã học viên | Phần việc phụ trách | Tỷ lệ |
+|---|---|---|---:|
+| Phạm Đức Việt | `2A202603265` | Thiết lập môi trường chạy notebook, tải và kiểm tra đủ 200 ảnh COCO val2017 (`seed=16`), tạo `data_manifest.csv` và kiểm tra thông tin giấy phép/quyền dữ liệu. | 25% |
+| Nguyễn Phương Nga | `2A202603335` | Chạy và kiểm tra phân bố từ khóa tình huống trong caption, triển khai đối chứng baseline TF-IDF (unigram/bigram) và tổng hợp danh sách top-10 baseline. | 25% |
+| Trần Trọng Hoàng Vũ | `2A202603261` | Chạy mô hình đề xuất CLIP ViT-B/32 (`openai/clip-vit-base-patch32`), tạo contact sheet và phối hợp xác minh thủ công hàng đợi ứng viên (`evidence/review_queue.csv`, `evidence/selected.csv`). | 25% |
+| Nguyễn Thái Đức | `2A202603293` | Tổng hợp kết quả Precision@10, phân tích lỗi hai phương pháp, hoàn thiện báo cáo (`REPORT_COCO_200.md`), tệp nộp (`submission.json`, `README.md`) và chuẩn bị kịch bản demo. | 25% |
