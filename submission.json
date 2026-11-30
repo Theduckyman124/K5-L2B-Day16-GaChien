@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "2A202603293",
+  "track": "B",
+  "status": "completed",
+  "protocol": {
+    "pool": "coco2017-val-random-200-seed-16",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "TF-IDF unigram/bigram trên 5 caption COCO mỗi ảnh",
+      "seed": null
+    },
+    "proposed": {
+      "name": "CLIP ViT-B/32 image-text similarity (openai/clip-vit-base-patch32)",
+      "seed": null
+    },
+    "split_rule": "Lấy ngẫu nhiên 200 ảnh từ COCO val2017 bằng seed=16; dùng toàn bộ làm pool, mỗi ảnh là một nhóm cảnh tạm thời; không có train/dev/test độc lập.",
+    "verification_rule": "Đúng nếu người trong ảnh đang đặt chân/cưỡi trên ván trượt trong tư thế trượt; sai nếu chỉ thấy ván trượt hoặc người đứng cạnh ván.",
+    "k": 10,
+    "scenario": "Một người đang sử dụng ván trượt (skateboard)."
+  }
+}

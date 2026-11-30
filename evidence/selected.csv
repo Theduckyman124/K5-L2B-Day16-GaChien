@@ -1,0 +1,21 @@
+method,rank,sample_id,verified,reference
+baseline,1,coco-000000458325,true,COCO val2017/000000458325.jpg
+baseline,2,coco-000000442463,true,COCO val2017/000000442463.jpg
+baseline,3,coco-000000438907,true,COCO val2017/000000438907.jpg
+baseline,4,coco-000000169356,true,COCO val2017/000000169356.jpg
+baseline,5,coco-000000292908,true,COCO val2017/000000292908.jpg
+baseline,6,coco-000000080273,true,COCO val2017/000000080273.jpg
+baseline,7,coco-000000119911,true,COCO val2017/000000119911.jpg
+baseline,8,coco-000000473118,true,COCO val2017/000000473118.jpg
+baseline,9,coco-000000109992,false,COCO val2017/000000109992.jpg
+baseline,10,coco-000000072281,true,COCO val2017/000000072281.jpg
+proposed,1,coco-000000442463,true,COCO val2017/000000442463.jpg
+proposed,2,coco-000000473118,true,COCO val2017/000000473118.jpg
+proposed,3,coco-000000072281,true,COCO val2017/000000072281.jpg
+proposed,4,coco-000000278705,true,COCO val2017/000000278705.jpg
+proposed,5,coco-000000119911,true,COCO val2017/000000119911.jpg
+proposed,6,coco-000000169356,true,COCO val2017/000000169356.jpg
+proposed,7,coco-000000438907,true,COCO val2017/000000438907.jpg
+proposed,8,coco-000000080273,true,COCO val2017/000000080273.jpg
+proposed,9,coco-000000402096,false,COCO val2017/000000402096.jpg
+proposed,10,coco-000000007511,true,COCO val2017/000000007511.jpg
